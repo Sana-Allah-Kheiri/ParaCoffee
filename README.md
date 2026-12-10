@@ -2,7 +2,7 @@
 
 An unofficial, interdimensional coffee-machine simulator built with Django, Python, HTMX, JavaScript, HTML, CSS, and SQLite.
 
-**Live preview:** Coming soon. A verified Railway deployment URL will be added here first; the planned permanent address is [coffee.paratopic.com](https://coffee.paratopic.com/).
+**Live preview:** https://coffee.paratopic.com
 
 > Fan project and portfolio demonstration. ParaCoffee is not affiliated with or endorsed by the creators or rights holders of *Rick and Morty*, Udemy, or Angela Yu.
 
