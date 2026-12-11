@@ -170,4 +170,4 @@ The repository also contains tests/parity.cjs for JavaScript parity checks. Run 
 - Narrative source of inspiration: Rick and Morty, Season 7, Episode 2, subject to verification of the exact scene/episode reference.
 - ParaCoffee web application and simulator: Sana-Allah Kheiri.
 - Thank you Railway for free Python hosting plan
-- Thank you my hosting company for hosting paratopic.com and its subdomains
+- Thank you my hosting for hosting paratopic.com and its subdomains
