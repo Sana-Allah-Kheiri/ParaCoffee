@@ -156,3 +156,4 @@ The repository also contains tests/parity.cjs for JavaScript parity checks. Run 
 - Original console exercise: my Day 15 implementation from Angela Yu’s 100 Days of Code: The Complete Python Pro Bootcamp.
 - Narrative source of inspiration: Rick and Morty, Season 7, Episode 2, subject to verification of the exact scene/episode reference.
 - ParaCoffee web application and simulator: Sana-Allah Kheiri.
+- Thank you Railway for free Python hosting plan
