@@ -1,14 +1,16 @@
 # ParaCoffee
 
-An unofficial, interdimensional coffee-machine simulator built with Django, Python, HTMX, JavaScript, HTML, CSS, and SQLite.
+An official portfolio of Sana-Allah Kheiri, a big fan of Rick & Morty and a programmer who is preparing for Django Engineer job positions.
+
+This web app is an interdimensional coffee-machine simulator built with Django, Python, HTMX, JavaScript, HTML, CSS, and SQLite.
 
 **Live preview:** https://coffee.paratopic.com
 
-> Fan project and portfolio demonstration. ParaCoffee is not affiliated with or endorsed by the creators or rights holders of *Rick and Morty*, Udemy, or Angela Yu.
+> Fan project and portfolio demonstration. ParaCoffee is not affiliated with or endorsed by the creators or rights holders of _Rick and Morty_, Udemy, or Angela Yu.
 
 ## The idea
 
-ParaCoffee grew out of my Day 15 coffee-machine exercise in Angela Yu's *100 Days of Code: The Complete Python Pro Bootcamp*. The story also draws inspiration from a coffee moment I associate with *Rick and Morty*, Season 7, Episode 2: Rick orders coffee and Morty keeps the machine supplied. The playful goal is to offer Rick coffee instead of alcohol. An unlimited-CrystalCoin mode is a **future story/design goal**, not a claim about the current implementation: the simulator currently starts with **1,000 CrystalCoins**.
+ParaCoffee grew out of my Day 15 coffee-machine exercise in Angela Yu's _100 Days of Code: The Complete Python Pro Bootcamp_. The story also draws inspiration from a coffee moment I associate with _Rick and Morty_, Season 7, Episode 2: Rick orders coffee and Morty keeps the machine supplied. The playful goal is to offer Rick coffee instead of alcohol. An unlimited-CrystalCoin mode is a **future story/design goal**, not a claim about the current implementation: the simulator currently starts with **1,000 CrystalCoins**.
 
 ## What it does
 
@@ -23,20 +25,21 @@ This is a simulator. CrystalCoins are fictional and have no monetary value.
 
 ## Technology
 
-| Layer | Technology |
-| --- | --- |
-| Backend | Python **3.12.3**, Django |
-| Database | SQLite for the local Django application |
-| Interface | Django templates, HTMX, HTML, CSS, JavaScript |
+| Layer                | Technology                                                                    |
+| -------------------- | ----------------------------------------------------------------------------- |
+| Backend              | Python **3.12.3**, Django                                                     |
+| Database             | SQLite for the local Django application                                       |
+| Interface            | Django templates, HTMX, HTML, CSS, JavaScript                                 |
 | Forecast preparation | Python; optional training dependencies are listed in `requirements-train.txt` |
-| Static demonstration | Prebuilt browser-only edition in `pages-ready/` |
-| Development | Ubuntu Linux, VS Code, Python `venv`, `pip`, Git, GitHub |
+| Static demonstration | Prebuilt browser-only edition in `pages-ready/`                               |
+| Development          | Ubuntu Linux, VS Code, Python `venv`, `pip`, Git, GitHub                      |
 
 The Python version above is the version used in the documented development environment. Check `requirements.txt` for the exact pinned Django version and `requirements-train.txt` for the optional numerical/ML packages.
 
 ## Architecture
 
 The Django edition serves the interface and handles application requests. The browser-only edition is a separate static build; it does not run Django or a server-side SQLite database.
+
 ```text
 Rick / browser
 |
@@ -53,25 +56,26 @@ Rick / browser
 ## Recommended project directory structure
 
 ParaCoffee/
-├── manage.py                     Django command-line entry point
-├── paracoffee/                   Django project configuration and URL routing
-├── lab/                          Simulation app, templates, static assets
-│   ├── engine.py                 Simulation rules
-│   ├── models.py                 Persistent Django data models
-│   ├── prediction.py             Forecast-related application logic
-│   ├── views.py                  Request handlers
-│   ├── templates/lab/            Django and HTMX templates
-│   └── static/lab/               Styles, scripts, and other assets
-├── data/                         Bundled hypothetical sales datasets
-├── tools/                        Training and static-build utilities
-├── pages-ready/                  Generated static-site output
-├── tests/                        Python tests and JavaScript parity test
-├── requirements.txt              Django application dependencies
-└── requirements-train.txt        Optional forecast-training dependencies
+├── manage.py Django command-line entry point
+├── paracoffee/ Django project configuration and URL routing
+├── lab/ Simulation app, templates, static assets
+│ ├── engine.py Simulation rules
+│ ├── models.py Persistent Django data models
+│ ├── prediction.py Forecast-related application logic
+│ ├── views.py Request handlers
+│ ├── templates/lab/ Django and HTMX templates
+│ └── static/lab/ Styles, scripts, and other assets
+├── data/ Bundled hypothetical sales datasets
+├── tools/ Training and static-build utilities
+├── pages-ready/ Generated static-site output
+├── tests/ Python tests and JavaScript parity test
+├── requirements.txt Django application dependencies
+└── requirements-train.txt Optional forecast-training dependencies
 
-# These are conceptual diagrams, not assertions that each box is a separate deployed service. 
+# These are conceptual diagrams, not assertions that each box is a separate deployed service.
 
 ## Order flow
+
 ```text
 +--------+       +-------------------+       +--------------------+
 |  Rick  | ----> | Select drinks and | ----> | Calculate required |
@@ -91,6 +95,7 @@ and UI state                 CrystalCoins, then retry
 ```
 
 ## Components
+
 ```text
 +----------------+       orders       +----------------------+
 | Rick (browser) | -----------------> | UI: templates / HTMX |
@@ -115,13 +120,14 @@ v
 ```
 
 ## Data and forecasting
+
 - The bundled hypothetical sales files live in data/
 - Forecasting functionality of this project is educational simulation based on synthetic data, not as validated predictions of real-world coffee demand
 
-
-
 ## How to Run ParaCOffee locally on Ubuntu
+
 - From the directory containing manage.py:
+
 ```bash
 python3 --version
 python3 -m venv .venv
@@ -130,30 +136,38 @@ python -m pip install --timeout 120 --retries 10 -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+
 Open http://127.0.0.1:8000/. In VS Code, select .venv/bin/python using Python: Select Interpreter. Do not commit .venv/, local secrets, or a development database containing personal data.
 
 ## Optional forecast-training environment for data scientists working on coffee supply chain or demand forecast projects
+
 ```bash
 python -m pip install --timeout 120 --retries 10 -r requirements-train.txt
 ```
 
 ## How to Test it locally
+
 ```bash
 python manage.py test
 ```
+
 The repository also contains tests/parity.cjs for JavaScript parity checks. Run it with Node.js when checking changes shared between the Django and static editions.
 
 ## Deployment plan
+
 - Stage 1: Railway preview for initial test before pushing it on your own domain.
 - Stage 2: coffee.paratopic.com
 
 ## License and fan content
+
 > The intended license for original ParaCoffee code is GNU AGPL-3.0-only, once the repository’s LICENSE file and relevant headers have been checked and updated consistently. That license permits reuse subject to its conditions; it does not require contacting me for prior permission.
 
 > Third-party dependencies retain their own licenses. Fictional characters, names, and any character artwork may be subject to third-party rights and are not relicensed by the software license. Review or replace such assets before publicly distributing or hosting them. This project is unofficial and makes no endorsement claim.
 
 ## Credits
+
 - Original console exercise: my Day 15 implementation from Angela Yu’s 100 Days of Code: The Complete Python Pro Bootcamp.
 - Narrative source of inspiration: Rick and Morty, Season 7, Episode 2, subject to verification of the exact scene/episode reference.
 - ParaCoffee web application and simulator: Sana-Allah Kheiri.
 - Thank you Railway for free Python hosting plan
+- Thank you my hosting for hosting paratopic.com and its subdomains
