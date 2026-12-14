@@ -164,6 +164,15 @@ The repository also contains tests/parity.cjs for JavaScript parity checks. Run 
 
 > Third-party dependencies retain their own licenses. Fictional characters, names, and any character artwork may be subject to third-party rights and are not relicensed by the software license. Review or replace such assets before publicly distributing or hosting them. This project is unofficial and makes no endorsement claim.
 
+
+## Future Directions to add business value to this project
+- Coffee Online-shop with USDT (BEP20) to buy 1000 Crystal Coins with 1 USDT
+- Internationalization using Rosetta editor in Django
+- Translating this funny project to android app using Dart/Flutter
+- User authentication scaffolding
+- Publishing "Be Rick's guest for an inter-dimensional coffee" campaign to increase number of active users
+
+
 ## Credits
 
 - Original console exercise: my Day 15 implementation from Angela Yu’s 100 Days of Code: The Complete Python Pro Bootcamp.
