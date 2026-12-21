@@ -4,8 +4,13 @@ An official portfolio of Sana-Allah Kheiri, a big fan of Rick & Morty and a prog
 
 This web app is an interdimensional coffee-machine simulator built with Django, Python, HTMX, JavaScript, HTML, CSS, and SQLite.
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![django-htmx](https://shields.io)](https://readthedocs.io)
+[Python](https://www.python.org/)
+[Django](https://www.djangoproject.com/)
+[HTMX](https://htmx.org/)
+[License: MIT](LICENSE)
+[GitHub Pages](https://coffee.paratopic.com)
+[CI/CD](https://github.com/Sana-Allah-Kheiri/ParaCoffee/actions/workflows/pages.yml)
+
 
 
 
