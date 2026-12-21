@@ -1,14 +1,17 @@
 # ParaCoffee
 
-An official portfolio of Sana-Allah Kheiri, a big fan of Rick & Morty and a programmer who is preparing for Django Engineer job positions.
-
-This web app is an interdimensional coffee-machine simulator built with Django, Python, HTMX, JavaScript, HTML, CSS, and SQLite.
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Django 5.2.20](https://img.shields.io/badge/Django-5.2.20-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![HTMX](https://img.shields.io/badge/HTMX-HTML%20over%20the%20wire-1F6FEB?style=for-the-badge)](https://htmx.org/)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Live demo](https://img.shields.io/badge/Live%20demo-ParaCoffee-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://coffee.paratopic.com)
 [![Pages build](https://img.shields.io/github/actions/workflow/status/Sana-Allah-Kheiri/ParaCoffee/pages.yml?branch=main&label=Pages%20build&style=for-the-badge)](https://github.com/Sana-Allah-Kheiri/ParaCoffee/actions/workflows/pages.yml)
+
+An official portfolio of Sana-Allah Kheiri, a big fan of Rick & Morty and a programmer who is preparing for Django Engineer job positions.
+
+This web app is an interdimensional coffee-machine simulator built with Django, Python, HTMX, JavaScript, HTML, CSS, and SQLite.
+
+
 
 
 
