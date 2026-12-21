@@ -60,7 +60,7 @@ The Django edition runs locally or on a Python application server. It uses:
 The Django edition serves the interface and handles application requests. 
 The browser-only edition is a separate static build; it does not run Django or a server-side SQLite database.
 
-```text
+```
 Rick / browser
 |
 +-- Django edition --> templates + HTMX --> lab/views.py
