@@ -1,0 +1,55 @@
+<section id="forecast" aria-labelledby="forecast-title">
+  <div class="section-intro"><p class="eyebrow"><span></span> 02 / DEMAND FORECAST</p><h2 id="forecast-title">Plan tomorrow’s supplies</h2><p>Turn predicted cup sales into an ingredient budget. This is advisory and never spends your wallet.</p></div>
+  <div class="card forecast-card">
+    <div class="card-head forecast-head"><h3><span class="forecast-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span> Daily sales forecast</h3><span class="tag">RANDOM FOREST / SYNTHETIC DATA</span></div>
+    <form id="forecast-form" action="{{ home_url }}#forecast" method="get" {% if not static %}hx-get="{{ home_url }}" hx-target="#forecast" hx-swap="outerHTML" hx-disabled-elt="find button[type='submit']"{% endif %}>
+      <div>
+        <label for="forecast-day">Forecast date</label>
+         <div class="forecast-date-fields" role="group" aria-label="Forecast date">
+  <label for="forecast-year">Year
+    <input id="forecast-year" name="forecast_year" type="text"
+           inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+           autocomplete="off" required
+           value="{{ forecast.day|slice:':4' }}">
+  </label>
+
+  <label for="forecast-month">Month
+    <select id="forecast-month" name="forecast_month" required>
+      {% for month in forecast.months %}
+        <option value="{{ month.value }}" {% if month.selected %}selected{% endif %}>{{ month.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label for="forecast-day">Day
+    <input id="forecast-day" name="forecast_day" type="text"
+           inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2"
+           autocomplete="off" required
+           value="{{ forecast.day|slice:'8:10' }}">
+  </label>
+</div>
+<p class="forecast-date-hint">Enter a date from 2027-01-01 through 2027-12-31. The available prediction data currently ends in 2027.</p>
+
+      </div>
+      <div><label for="forecast-sugar">Sugar assumption</label><select id="forecast-sugar" name="forecast_sugar"><option value="0" {% if forecast.sugar == 0 %}selected{% endif %}>None</option><option value="1" {% if forecast.sugar == 1 %}selected{% endif %}>1 tsp / cup</option><option value="2" {% if forecast.sugar == 2 %}selected{% endif %}>2 tsp / cup</option><option value="3" {% if forecast.sugar == 3 %}selected{% endif %}>3 tsp / cup</option></select></div>
+      <button class="secondary" type="submit">Update forecast <span aria-hidden="true">→</span></button>
+    </form>
+    <div id="forecast-output" role="status" tabindex="-1">
+      {% if forecast.error %}<p class="notice error">{{ forecast.error }}</p>{% else %}
+      <p class="forecast-date">ESTIMATED CUPS FOR {{ forecast.day }}</p>
+      <div class="predictions">{% for drink in forecast.drinks %}<div class="prediction"><span>{{ drink.name }}</span><strong>{{ drink.count }}</strong></div>{% endfor %}</div>
+      <h4 class="forecast-subtitle">Estimated ingredients for the whole day</h4>
+      <ul class="ingredient-grid">
+        {% for item in resources %}<li><span>{{ item.name }}</span><strong>{% if item.key == 'water' %}{{ forecast.required.water }}{% elif item.key == 'milk' %}{{ forecast.required.milk }}{% elif item.key == 'coffee' %}{{ forecast.required.coffee }}{% else %}{{ forecast.required.sugar }}{% endif %} {{ item.unit }}</strong></li>{% endfor %}
+      </ul>
+      <p class="micro">Daily totals are for planning across multiple batches, not a single tank load.</p>
+      {% endif %}
+    </div>
+    <details class="model"><summary>Model &amp; benchmark results</summary>
+      <p>Trained on {{ forecast.metadata.source_days }} simulated sales days ({{ forecast.metadata.training_start }} to {{ forecast.metadata.training_end }}). Only the calendar and three daily cup counts were available; weather, holidays, promotions and actual sugar use were not in the files.</p>
+      <p>Chronological holdout: {{ forecast.metadata.holdout_days }} days from {{ forecast.metadata.holdout_start }}. Mean absolute error (cups/day, lower is better):</p>
+      <ul class="model-scores"><li>Espresso: {{ forecast.metadata.metrics.espresso.forest }} forest / {{ forecast.metadata.metrics.espresso.baseline }} weekday baseline</li><li>Latte: {{ forecast.metadata.metrics.latte.forest }} forest / {{ forecast.metadata.metrics.latte.baseline }} weekday baseline</li><li>Cappuccino: {{ forecast.metadata.metrics.cappuccino.forest }} forest / {{ forecast.metadata.metrics.cappuccino.baseline }} weekday baseline</li></ul>
+      <p>Forecast window: {{ forecast.start }} to {{ forecast.end }}. One synthetic year can’t establish reliable seasonality. Sales can understate true demand if stock runs out.</p>
+    </details>
+  </div>
+</section>

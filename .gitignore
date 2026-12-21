@@ -1,0 +1,42 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging artifacts
+*.egg-info/
+build/
+dist/
+
+# Django local database
+/db.sqlite3
+/db.sqlite3-*
+/db.sqlite3-journal
+
+# Django-generated and test files
+/collected-assets/
+/.pytest_cache/
+
+# Environment and local configuration files
+/.env
+/.env.*
+/local_settings.py
+
+# Generated static-site build output
+# tools/build_pages.py generates the deployable site here.
+/site/
+
+# User-supplied artwork
+# Excluded unless it has been approved for redistribution.
+/lab/static/lab/art/
+
+# IDE and operating-system files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db

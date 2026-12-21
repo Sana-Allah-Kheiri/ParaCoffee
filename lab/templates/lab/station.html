@@ -1,0 +1,58 @@
+<section id="station" aria-labelledby="brew-title">
+  <div class="section-intro"><p class="eyebrow"><span></span> 01 / BREW STATION</p><h2 id="brew-title">Build your batch</h2><p>Mix drinks in one order. You only spend CrystalCoin on supplies and tank upgrades.</p></div>
+  <div class="station-grid">
+    <div class="card order-card">
+      <div class="card-head"><h3>Rick’s order</h3><span class="tag">UP TO {{ catalog.max_cups_per_drink }} / DRINK</span></div>
+      <form id="order-form" action="{{ order_url }}" method="post" {% if not static %}hx-post="{{ order_url }}" hx-target="#station" hx-swap="outerHTML" hx-disabled-elt="find button[type='submit']"{% endif %}>
+        {% if not static %}{% csrf_token %}{% endif %}<input type="hidden" name="action" value="check">
+        <div class="drink-list">
+          {% for drink in drinks %}
+          <div class="drink">
+            <div class="drink-icon {{ drink.key }}"><svg aria-hidden="true"><use href="#i-cup"/></svg></div>
+            <div class="drink-info"><label for="cup-{{ drink.key }}">{{ drink.name }}</label><p>{{ drink.note }}</p></div>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one {{ drink.name }}">−</button><input id="cup-{{ drink.key }}" name="{{ drink.key }}" type="number" min="0" max="{{ catalog.max_cups_per_drink }}" step="1" required value="{{ drink.quantity }}"><button type="button" data-step="1" aria-label="Add one {{ drink.name }}">+</button></div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="sugar-line"><div><label for="sugar">Sugar <span class="free-tag">FREE</span></label><p>Same amount in each cup · 1 tsp = {{ catalog.grams_per_spoon }} g</p></div>
+          <select id="sugar" name="sugar"><option value="0" {% if sugar == 0 %}selected{% endif %}>None</option><option value="1" {% if sugar == 1 %}selected{% endif %}>1 tsp</option><option value="2" {% if sugar == 2 %}selected{% endif %}>2 tsp</option><option value="3" {% if sugar == 3 %}selected{% endif %}>3 tsp</option></select>
+        </div>
+        <button class="primary check" type="submit">Check batch <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="station-notice" class="notice {{ kind }}" role="status" tabindex="-1" {% if not message %}hidden{% endif %}>{{ message }}</div>
+      <div id="quote">
+      {% if checked %}
+        <div class="quote-box" tabindex="-1">
+          <h4>{% if action == 'upgrade' %}Tank expansion needed{% elif action == 'refill' %}Morty’s shopping list{% else %}Ready to brew{% endif %} <span>{{ plan.total }} cups</span></h4>
+          <ul class="quote-lines">
+          {% for item in resources %}{% if item.need %}<li><span>{{ item.name }}</span><strong>{{ item.need }} {{ item.unit }} needed{% if item.lacks %} · buy {{ item.lacks }} {{ item.unit }}{% endif %}{% if item.steps %} · +{{ item.steps }} tank steps{% endif %}</strong></li>{% endif %}{% endfor %}
+          </ul>
+          <p class="quote-cost">{% if action == 'upgrade' %}Expansion: <strong>{{ upgrade }}</strong> · refill after: <strong>{{ refill }} CrystalCoin</strong>{% elif action == 'refill' %}Exact refill: <strong>{{ refill }} CrystalCoin</strong>{% else %}No supplies to buy. Brewing costs nothing.{% endif %}</p>
+          {% if affordable %}
+          <form id="confirm-form" action="{{ order_url }}" method="post" {% if not static %}hx-post="{{ order_url }}" hx-target="#station" hx-swap="outerHTML" hx-disabled-elt="find button[type='submit']"{% endif %}>
+            {% if not static %}{% csrf_token %}{% endif %}<input type="hidden" name="action" value="{{ action }}"><input type="hidden" name="revision" value="{{ state.revision }}"><input type="hidden" name="sugar" value="{{ sugar }}">
+            {% for drink in drinks %}<input type="hidden" name="{{ drink.key }}" value="{{ drink.quantity }}">{% endfor %}
+            <button class="primary" type="submit">{% if action == 'upgrade' %}Ask Morty to upgrade tanks{% elif action == 'refill' %}Ask Morty to refill &amp; brew{% else %}Brew batch{% endif %}</button>
+          </form>
+          {% else %}<p class="cannot">Your wallet can’t cover the full plan. Try a smaller batch.</p>{% endif %}
+        </div>
+      {% endif %}
+      </div>
+    </div>
+    <aside class="station-side" aria-label="Wallet, inventory and activity">
+      <div class="wallet"><div><p class="eyebrow">RICK’S WALLET</p><p class="balance"><strong id="balance">{{ wallet }}</strong><span> CrystalCoin</span></p></div><span class="wallet-icon"><svg aria-hidden="true"><use href="#i-coin"/></svg></span></div>
+      <div class="card stock-card"><div class="card-head"><h3>Machine tanks</h3><span class="tag" id="brewed">{{ state.brewed }} CUPS BREWED</span></div>
+        <ul class="stock-list">
+          {% for item in resources %}<li class="tank {{ item.key }}" data-tank="{{ item.key }}"><span class="resource-icon"><svg aria-hidden="true"><use href="#i-{{ item.key }}"/></svg></span><div><div class="tank-line"><span id="tank-{{ item.key }}">{{ item.name }}</span><span class="tank-amount">{{ item.stock }} / {{ item.capacity }} {{ item.unit }}</span></div><progress value="{{ item.stock }}" max="{{ item.capacity }}" aria-labelledby="tank-{{ item.key }}"></progress></div></li>{% endfor %}
+        </ul>
+        <details class="rates"><summary>Supply prices &amp; capacity</summary><p>Water 0.01/mL · milk 0.04/mL · beans 0.20/g · sugar free. Morty expands only the tanks that can’t fit a quoted batch.</p></details>
+      </div>
+      <div class="card activity"><div class="card-head"><h3>Lab log</h3><span class="tag">LAST 6 ACTIONS</span></div>
+        <div id="log">{% if events %}<ul class="events">{% for event in events %}<li><span>{{ event.text }}</span>{% if event.cost %}<strong>−{{ event.cost }}</strong>{% endif %}</li>{% endfor %}</ul>{% else %}<p>No activity yet. Check a batch to get started.</p>{% endif %}</div>
+        <details class="reset"><summary>Reset station</summary><form id="reset-form" action="{{ order_url }}" method="post" {% if not static %}hx-post="{{ order_url }}" hx-target="#station" hx-swap="outerHTML" hx-disabled-elt="find button[type='submit']"{% endif %}>
+          {% if not static %}{% csrf_token %}{% endif %}<input type="hidden" name="action" value="reset"><input type="hidden" name="revision" value="{{ state.revision }}"><label><input type="checkbox" name="confirm" value="yes" required> Clear the log, tank upgrades and current stock; restore the starting wallet.</label><button type="submit" class="secondary">Confirm reset</button>
+        </form></details>
+      </div>
+    </aside>
+  </div>
+</section>

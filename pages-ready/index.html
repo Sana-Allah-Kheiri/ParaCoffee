@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interdimensional coffee machine simulator by Sana-Allah Kheiri senior Django Engineer. Brew a batch, task Morty with restocks, and forecast tomorrow's coffee sales.">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"historyCacheSize":0,"allowEval":false,"allowScriptTags":false}'>
+  <title>ParaCoffee by Sana-Allah Kheiri Django expert and  Big Fan of badass Rick Sanchez</title>
+  <!-- Django template -->
+  <link rel="icon" href="assets/lab/icon.svg" type="image/svg+xml">
+  <!-- fonts enhancement -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- styles -->
+  <link rel="stylesheet" href="assets/lab/style.css">
+  <link rel="stylesheet" href="assets/lab/animations.css">
+  <script defer src="assets/lab/engine.js"></script>
+  <script defer src="assets/lab/ui.js"></script>
+</head>
+<body data-mode="pages">
+<script id="catalog-data" type="application/json">{"wallet_cents": 100000, "max_cups_per_drink": 20, "max_sugar_spoons": 3, "grams_per_spoon": 4, "resources": {"water": {"name": "Water", "unit": "mL", "base": 300, "cost": 1, "step_fee": 1200}, "milk": {"name": "Milk", "unit": "mL", "base": 200, "cost": 4, "step_fee": 1800}, "coffee": {"name": "Coffee beans", "unit": "g", "base": 100, "cost": 20, "step_fee": 1600}, "sugar": {"name": "Sugar", "unit": "g", "base": 80, "cost": 0, "step_fee": 800}}, "drinks": {"espresso": {"name": "Espresso", "note": "Short, bold, and straight to the point.", "water": 50, "milk": 0, "coffee": 18}, "latte": {"name": "Latte", "note": "A mellow shot rounded out with milk.", "water": 200, "milk": 150, "coffee": 24}, "cappuccino": {"name": "Cappuccino", "note": "An espresso-and-milk classic.", "water": 250, "milk": 100, "coffee": 24}}}</script><script id="forecast-data" type="application/json">{"start": "2026-01-01", "end": "2027-12-31", "source_days": 365, "training_start": "2025-01-01", "training_end": "2025-12-31", "holdout_start": "2025-10-20", "holdout_days": 73, "metrics": {"espresso": {"forest": 7.02, "baseline": 6.48}, "latte": {"forest": 10.86, "baseline": 11.16}, "cappuccino": {"forest": 8.81, "baseline": 8.98}}, "drinks": ["espresso", "latte", "cappuccino"], "predictions": [[50, 92, 66], [50, 92, 69], [46, 73, 61], [38, 61, 49], [48, 91, 66], [48, 89, 65], [49, 89, 66], [49, 92, 64], [50, 89, 69], [46, 73, 61], [38, 61, 49], [48, 85, 67], [48, 84, 66], [49, 82, 69], [49, 87, 66], [50, 86, 71], [46, 74, 61], [38, 61, 49], [48, 84, 69], [49, 84, 67], [49, 82, 69], [50, 87, 67], [51, 86, 71], [46, 75, 61], [38, 61, 49], [50, 83, 68], [50, 83, 67], [50, 84, 67], [51, 88, 68], [52, 91, 72], [46, 78, 64], [38, 59, 46], [53, 87, 70], [52, 89, 70], [53, 89, 71], [54, 93, 73], [54, 94, 74], [46, 78, 64], [38, 59, 45], [55, 91, 72], [54, 94, 73], [54, 92, 73], [54, 94, 75], [54, 96, 75], [46, 78, 65], [39, 59, 45], [55, 91, 73], [53, 95, 73], [53, 94, 74], [54, 94, 76], [54, 95, 75], [46, 78, 64], [40, 60, 46], [54, 92, 74], [53, 97, 75], [53, 96, 75], [54, 98, 78], [54, 99, 78], [46, 78, 64], [40, 61, 46], [54, 96, 74], [54, 104, 77], [55, 104, 77], [56, 105, 79], [56, 105, 79], [49, 81, 64], [40, 63, 47], [55, 92, 74], [56, 102, 74], [57, 101, 74], [57, 103, 76], [57, 103, 76], [49, 82, 64], [40, 64, 47], [56, 89, 75], [56, 100, 72], [57, 100, 73], [57, 102, 77], [57, 105, 81], [49, 82, 64], [40, 68, 49], [56, 88, 77], [55, 100, 76], [56, 100, 77], [57, 103, 81], [56, 105, 83], [49, 82, 64], [39, 71, 52], [55, 89, 78], [54, 99, 78], [55, 98, 79], [57, 102, 84], [56, 104, 84], [50, 82, 66], [39, 72, 52], [55, 88, 78], [54, 98, 78], [55, 97, 79], [57, 101, 83], [56, 105, 84], [50, 82, 66], [39, 72, 52], [56, 87, 77], [55, 98, 77], [56, 97, 79], [58, 104, 84], [57, 105, 84], [50, 81, 68], [39, 72, 52], [56, 90, 77], [56, 100, 79], [57, 99, 81], [59, 104, 84], [58, 108, 85], [50, 81, 68], [39, 72, 53], [55, 93, 76], [56, 104, 81], [58, 102, 82], [59, 105, 85], [58, 108, 86], [49, 80, 69], [38, 71, 52], [55, 98, 77], [56, 102, 81], [57, 98, 82], [59, 101, 85], [57, 106, 85], [48, 78, 69], [38, 71, 52], [55, 98, 76], [56, 104, 79], [57, 100, 81], [58, 102, 83], [56, 104, 84], [47, 78, 69], [37, 70, 50], [55, 97, 76], [56, 102, 78], [57, 98, 81], [58, 100, 82], [55, 102, 80], [47, 83, 68], [37, 70, 49], [54, 96, 74], [55, 101, 75], [56, 96, 77], [55, 98, 77], [54, 102, 79], [47, 83, 68], [37, 70, 49], [54, 96, 75], [55, 102, 75], [55, 98, 77], [55, 101, 77], [54, 101, 79], [47, 83, 67], [37, 71, 49], [55, 96, 73], [55, 100, 73], [55, 98, 74], [55, 100, 74], [55, 103, 78], [46, 82, 65], [37, 72, 49], [56, 98, 74], [57, 99, 75], [57, 95, 77], [56, 97, 77], [56, 98, 80], [46, 81, 65], [37, 72, 50], [56, 94, 76], [58, 96, 77], [58, 94, 78], [57, 96, 78], [57, 96, 80], [46, 81, 65], [37, 72, 50], [60, 87, 75], [62, 88, 77], [62, 87, 76], [62, 88, 76], [61, 90, 78], [46, 81, 65], [38, 70, 50], [60, 87, 75], [62, 89, 77], [61, 88, 76], [57, 97, 79], [55, 102, 83], [46, 81, 64], [38, 69, 50], [54, 98, 80], [55, 101, 82], [54, 100, 82], [54, 101, 81], [55, 102, 82], [44, 76, 60], [39, 69, 50], [54, 95, 77], [55, 99, 78], [56, 99, 79], [56, 99, 79], [56, 94, 76], [43, 74, 58], [39, 68, 50], [55, 87, 74], [55, 90, 71], [56, 92, 74], [56, 91, 73], [57, 93, 75], [43, 74, 57], [38, 66, 49], [51, 84, 71], [50, 84, 66], [50, 88, 70], [51, 87, 69], [51, 91, 73], [43, 74, 57], [36, 64, 47], [50, 81, 69], [50, 82, 64], [51, 85, 69], [52, 85, 69], [52, 91, 74], [43, 72, 57], [36, 64, 47], [51, 86, 72], [51, 86, 64], [51, 90, 71], [52, 89, 71], [52, 94, 75], [43, 72, 57], [36, 64, 47], [51, 87, 72], [50, 87, 64], [50, 92, 72], [50, 90, 71], [51, 94, 75], [43, 75, 57], [35, 63, 46], [49, 86, 71], [49, 87, 64], [49, 92, 71], [49, 88, 71], [49, 93, 72], [43, 78, 57], [35, 63, 45], [49, 86, 70], [49, 87, 65], [50, 93, 71], [50, 88, 70], [48, 91, 70], [44, 78, 56], [36, 60, 42], [49, 84, 68], [49, 85, 64], [50, 90, 69], [50, 85, 68], [49, 91, 70], [44, 78, 55], [36, 60, 42], [49, 84, 67], [50, 85, 64], [51, 90, 68], [50, 84, 66], [48, 90, 69], [45, 78, 54], [36, 59, 42], [48, 81, 65], [49, 82, 63], [50, 88, 67], [49, 82, 66], [49, 90, 70], [45, 78, 54], [36, 58, 42], [48, 81, 66], [48, 81, 65], [50, 87, 68], [49, 81, 66], [49, 88, 70], [44, 78, 54], [35, 57, 42], [48, 81, 67], [48, 81, 66], [50, 86, 69], [49, 79, 67], [48, 87, 70], [44, 79, 54], [35, 56, 41], [46, 79, 65], [46, 79, 65], [48, 83, 67], [47, 77, 65], [48, 87, 69], [44, 80, 55], [34, 58, 42], [47, 80, 65], [46, 80, 64], [49, 84, 67], [48, 79, 65], [48, 87, 69], [44, 77, 56], [34, 59, 44], [48, 81, 66], [48, 81, 65], [50, 86, 68], [51, 87, 68], [52, 91, 73], [44, 75, 55], [35, 58, 45], [51, 89, 70], [51, 85, 67], [52, 88, 69], [52, 89, 68], [53, 91, 76], [45, 71, 55], [35, 59, 45], [52, 86, 70], [51, 81, 67], [52, 82, 68], [51, 83, 66], [53, 86, 73], [45, 72, 55], [36, 59, 45], [52, 82, 67], [51, 81, 66], [51, 84, 67], [50, 88, 67], [51, 90, 73], [46, 73, 56], [37, 60, 46], [50, 88, 68], [49, 86, 67], [50, 87, 68], [51, 89, 67], [52, 90, 74], [46, 73, 56], [39, 61, 50], [52, 83, 71], [51, 83, 69], [53, 82, 71], [52, 87, 69], [53, 89, 75], [47, 73, 57], [39, 61, 50], [52, 87, 73], [51, 87, 71], [53, 85, 73], [53, 92, 70], [54, 91, 76], [47, 72, 57], [39, 61, 50], [53, 89, 74], [52, 87, 72], [53, 85, 74], [53, 91, 71], [54, 92, 76], [47, 73, 60], [39, 61, 50], [53, 90, 74], [52, 88, 72], [53, 88, 74], [53, 92, 71], [51, 92, 70], [46, 73, 61], [38, 61, 49], [49, 91, 66], [48, 89, 65], [49, 89, 66], [49, 92, 64], [50, 91, 69], [46, 73, 61], [38, 61, 49], [48, 86, 66], [48, 85, 66], [49, 83, 68], [48, 87, 66], [50, 86, 71], [46, 74, 61], [38, 61, 49], [48, 84, 69], [48, 84, 67], [49, 82, 69], [49, 87, 67], [50, 86, 71], [46, 75, 61], [38, 61, 49], [50, 83, 68], [49, 83, 67], [50, 82, 68], [51, 88, 67], [51, 88, 71], [46, 78, 64], [38, 59, 46], [53, 87, 70], [52, 90, 70], [53, 87, 70], [54, 93, 73], [53, 92, 73], [46, 78, 64], [38, 59, 45], [55, 91, 72], [54, 94, 72], [54, 92, 73], [55, 94, 75], [54, 94, 74], [46, 78, 65], [39, 59, 45], [55, 92, 73], [53, 95, 73], [54, 93, 74], [54, 94, 76], [54, 95, 75], [46, 78, 64], [40, 60, 46], [54, 91, 74], [53, 96, 75], [53, 96, 76], [54, 96, 78], [54, 100, 78], [46, 78, 64], [40, 61, 46], [54, 95, 75], [54, 104, 77], [55, 104, 77], [56, 105, 79], [56, 106, 79], [49, 81, 64], [40, 63, 47], [55, 93, 74], [55, 102, 74], [56, 102, 74], [57, 103, 77], [57, 104, 77], [49, 82, 64], [40, 64, 47], [56, 89, 74], [56, 100, 72], [57, 100, 73], [57, 102, 77], [57, 103, 77], [49, 82, 64], [40, 68, 49], [56, 88, 77], [55, 100, 76], [56, 99, 77], [57, 103, 82], [56, 105, 82], [49, 82, 64], [39, 71, 52], [55, 89, 78], [54, 99, 78], [55, 98, 79], [57, 102, 84], [56, 104, 84], [50, 82, 66], [39, 72, 52], [55, 88, 79], [54, 98, 78], [55, 97, 79], [57, 101, 83], [56, 104, 83], [50, 82, 66], [39, 72, 52], [56, 87, 78], [55, 98, 77], [56, 97, 79], [58, 102, 83], [57, 106, 84], [50, 81, 68], [39, 72, 52], [56, 89, 77], [56, 100, 78], [57, 99, 80], [59, 103, 84], [58, 107, 85], [50, 81, 68], [39, 72, 53], [55, 93, 77], [56, 103, 81], [58, 101, 82], [59, 106, 85], [58, 108, 86], [49, 81, 69], [38, 71, 52], [55, 98, 77], [56, 103, 81], [57, 99, 82], [59, 101, 85], [57, 105, 85], [48, 78, 69], [38, 71, 52], [55, 98, 76], [56, 104, 79], [57, 100, 81], [58, 102, 83], [56, 105, 83], [47, 78, 69], [37, 70, 50], [55, 97, 76], [56, 102, 79], [57, 98, 81], [58, 100, 82], [56, 103, 83], [47, 83, 68], [37, 70, 49], [54, 96, 75], [55, 101, 75], [56, 96, 77], [56, 99, 77], [54, 101, 79], [47, 83, 68], [37, 70, 49], [54, 95, 74], [55, 101, 75], [55, 98, 77], [55, 101, 77], [55, 103, 80], [47, 83, 67], [37, 71, 49], [55, 96, 74], [55, 100, 73], [55, 98, 74], [55, 100, 74], [54, 101, 77], [46, 82, 65], [37, 72, 49], [55, 98, 74], [56, 100, 75], [56, 97, 76], [56, 97, 77], [56, 98, 79], [46, 81, 65], [37, 72, 50], [56, 94, 76], [57, 96, 77], [57, 94, 78], [57, 96, 78], [57, 97, 81], [46, 81, 65], [37, 72, 50], [60, 87, 75], [62, 88, 77], [62, 87, 76], [62, 88, 76], [61, 90, 78], [46, 81, 65], [38, 70, 50], [60, 87, 75], [62, 89, 77], [62, 88, 76], [62, 89, 77], [57, 99, 81], [46, 81, 64], [38, 69, 50], [54, 98, 80], [55, 100, 82], [54, 100, 82], [54, 101, 82], [54, 102, 83], [44, 76, 60], [39, 69, 50], [54, 96, 78], [55, 99, 79], [56, 99, 79], [55, 99, 79], [56, 100, 80], [43, 74, 58], [39, 68, 50], [55, 87, 74], [56, 90, 71], [56, 92, 74], [56, 91, 73], [57, 93, 75], [43, 74, 57], [38, 66, 49], [54, 87, 73], [52, 86, 68], [51, 88, 70], [51, 87, 70], [52, 92, 73], [43, 74, 57], [36, 64, 47], [50, 81, 69], [50, 82, 64], [51, 85, 69], [51, 85, 69], [52, 90, 73], [43, 72, 57], [36, 64, 47], [51, 85, 72], [51, 86, 64], [51, 90, 71], [52, 89, 71], [52, 94, 75], [43, 72, 57], [36, 64, 47], [51, 87, 72], [51, 87, 64], [50, 91, 72], [51, 90, 71], [51, 94, 75], [43, 75, 57], [35, 63, 46], [49, 87, 71], [49, 87, 64], [49, 92, 71], [49, 89, 71], [49, 93, 72], [43, 78, 58], [35, 63, 45], [49, 86, 70], [49, 87, 65], [50, 93, 71], [49, 88, 70], [49, 93, 72], [44, 78, 56], [36, 60, 42], [49, 84, 68], [49, 85, 64], [50, 90, 69], [49, 85, 68], [49, 91, 70], [44, 78, 55], [36, 60, 42], [49, 84, 68], [50, 85, 64], [51, 90, 68], [50, 85, 67], [49, 90, 69], [45, 78, 54], [36, 59, 42], [48, 81, 65], [49, 82, 63], [50, 88, 67], [49, 82, 66], [49, 90, 70], [45, 78, 54], [36, 58, 42], [48, 82, 66], [48, 81, 65], [50, 87, 68], [49, 81, 66], [49, 89, 70], [44, 78, 54], [35, 57, 42], [48, 81, 67], [48, 81, 66], [50, 86, 69], [49, 80, 67], [48, 88, 70], [44, 79, 54], [35, 56, 41], [46, 79, 66], [47, 79, 65], [48, 83, 67], [47, 77, 65], [48, 87, 69], [44, 80, 55], [34, 58, 42], [47, 80, 65], [46, 80, 64], [49, 84, 67], [48, 78, 64], [49, 87, 69], [44, 77, 56], [34, 59, 44], [47, 81, 65], [48, 81, 65], [50, 85, 67], [49, 83, 66], [51, 91, 73], [44, 76, 55], [35, 58, 45], [51, 88, 69], [51, 85, 67], [52, 88, 69], [52, 89, 68], [53, 91, 75], [45, 71, 55], [35, 59, 45], [52, 87, 70], [51, 82, 67], [52, 85, 69], [51, 84, 67], [53, 86, 73], [45, 72, 55], [36, 59, 45], [52, 81, 67], [51, 80, 66], [51, 83, 67], [51, 86, 66], [51, 89, 73], [46, 73, 56], [37, 60, 46], [50, 88, 68], [49, 85, 67], [50, 87, 68], [50, 90, 67], [52, 90, 74], [46, 73, 56], [39, 61, 50], [51, 84, 71], [51, 83, 69], [53, 82, 71], [52, 87, 69], [53, 88, 75], [47, 73, 57], [39, 61, 50], [52, 87, 73], [51, 87, 71], [52, 85, 73], [53, 91, 70], [53, 91, 76], [47, 72, 57], [39, 61, 50], [53, 89, 74], [52, 87, 72], [53, 86, 74], [53, 91, 71], [53, 90, 76], [47, 73, 60], [39, 61, 50], [53, 90, 74], [52, 88, 72], [54, 88, 74], [53, 92, 71], [53, 92, 75]]}</script>
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 0h2a2.5 2.5 0 0 1 0 5h-2M3 22h16M8 7c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10m-4.5-12.5L17 4.8"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13zM8 15a4 4 0 0 0 4 4"/></symbol>
+  <symbol id="i-milk" viewBox="0 0 24 24"><path d="M8 3h8v4l3 5v9H5v-9l3-5zm0 4h8M5 12h14M8 3V2m8 1V2"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 19c-3-3-2-9 2-13s10-5 13-2 2 9-2 13-10 5-13 2Zm0 0c1-8 13-7 15-15"/></symbol>
+  <symbol id="i-sugar" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zm0 9 8-4.5m-8 4.5L4 7.5m8 4.5v9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l4-5 4 3 6-7m-4 0h4v4"/></symbol>
+</svg>
+
+<a class="skip" href="#station">Skip to brew station</a>
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="./" aria-label="ParaCoffee home">
+    <span class="brand-mark">
+  <img src="/assets/lab/icon.svg" alt="" width="22" height="22">
+</span>
+    <span>Para<span>Coffee</span></span>
+  </a>
+  <nav aria-label="Main"><a href="#station">Brew station</a><a href="#forecast">Forecast</a>
+    <a class="top-source" href="https://github.com/Sana-Allah-Kheiri/ParaCoffee" target="_blank" rel="noopener noreferrer">SourceCode</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+    <details class="developer-menu"><summary>Developer</summary>
+      <div class="developer-panel">
+        <a href="https://github.com/Sana-Allah-Kheiri/" target="_blank" rel="noopener noreferrer">About the developer</a>
+        <div class="developer-contact"><strong>Contact developer</strong>
+          <a href="https://t.me/sasanace" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://linkedin.com/sasanace" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span>Discord: <span class="developer-id">1547691333706055860</span></span>
+          <a href="https://youtube.com/@sasanace" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+  <span class="top-id"><span></span> LAB SYSTEM ONLINE</span>
+</div></header>
+<main class="shell" id="main">
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-copy"><p class="eyebrow"><span></span> DIMENSION C-137 <b> / </b> LAB 15</p>
+      <h1 id="intro">Interdimensional<br> coffee break<span>.</span></h1>
+      <p>You’re Rick. Pick a batch and get back to the lab. Morty handles the supplies when a tank runs short.</p>
+      <a class="hero-jump" href="#station">Place an order <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+    </div>  
+  </section>
+  <noscript><p class="notice error">Enable JavaScript to brew, restock and run forecasts in this browser demo.</p></noscript>
+  <p class="notice error" id="storage-notice" hidden role="status"></p>
+  <section id="station" aria-labelledby="brew-title">
+  <div class="section-intro"><p class="eyebrow"><span></span> 01 / BREW STATION</p><h2 id="brew-title">Build your batch</h2><p>Mix drinks in one order. You only spend CrystalCoin on supplies and tank upgrades.</p></div>
+  <div class="station-grid">
+    <div class="card order-card">
+      <div class="card-head"><h3>Rick’s order</h3><span class="tag">UP TO 20 / DRINK</span></div>
+      <form id="order-form" action="./" method="post" >
+        <input type="hidden" name="action" value="check">
+        <div class="drink-list">
+          
+          <div class="drink">
+            <div class="drink-icon espresso"><svg aria-hidden="true"><use href="#i-cup"/></svg></div>
+            <div class="drink-info"><label for="cup-espresso">Espresso</label><p>Short, bold, and straight to the point.</p></div>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one Espresso">−</button><input id="cup-espresso" name="espresso" type="number" min="0" max="20" step="1" required value="0"><button type="button" data-step="1" aria-label="Add one Espresso">+</button></div>
+          </div>
+          
+          <div class="drink">
+            <div class="drink-icon latte"><svg aria-hidden="true"><use href="#i-cup"/></svg></div>
+            <div class="drink-info"><label for="cup-latte">Latte</label><p>A mellow shot rounded out with milk.</p></div>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one Latte">−</button><input id="cup-latte" name="latte" type="number" min="0" max="20" step="1" required value="0"><button type="button" data-step="1" aria-label="Add one Latte">+</button></div>
+          </div>
+          
+          <div class="drink">
+            <div class="drink-icon cappuccino"><svg aria-hidden="true"><use href="#i-cup"/></svg></div>
+            <div class="drink-info"><label for="cup-cappuccino">Cappuccino</label><p>An espresso-and-milk classic.</p></div>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one Cappuccino">−</button><input id="cup-cappuccino" name="cappuccino" type="number" min="0" max="20" step="1" required value="0"><button type="button" data-step="1" aria-label="Add one Cappuccino">+</button></div>
+          </div>
+          
+        </div>
+        <div class="sugar-line"><div><label for="sugar">Sugar <span class="free-tag">FREE</span></label><p>Same amount in each cup · 1 tsp = 4 g</p></div>
+          <select id="sugar" name="sugar"><option value="0" selected>None</option><option value="1" >1 tsp</option><option value="2" >2 tsp</option><option value="3" >3 tsp</option></select>
+        </div>
+        <button class="primary check" type="submit">Check batch <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="station-notice" class="notice " role="status" tabindex="-1" hidden></div>
+      <div id="quote">
+      
+      </div>
+    </div>
+    <aside class="station-side" aria-label="Wallet, inventory and activity">
+      <div class="wallet"><div><p class="eyebrow">RICK’S WALLET</p><p class="balance"><strong id="balance">1,000.00</strong><span> CrystalCoin</span></p></div><span class="wallet-icon"><svg aria-hidden="true"><use href="#i-coin"/></svg></span></div>
+      <div class="card stock-card"><div class="card-head"><h3>Machine tanks</h3><span class="tag" id="brewed">0 CUPS BREWED</span></div>
+        <ul class="stock-list">
+          <li class="tank water" data-tank="water"><span class="resource-icon"><svg aria-hidden="true"><use href="#i-water"/></svg></span><div><div class="tank-line"><span id="tank-water">Water</span><span class="tank-amount">300 / 300 mL</span></div><progress value="300" max="300" aria-labelledby="tank-water"></progress></div></li><li class="tank milk" data-tank="milk"><span class="resource-icon"><svg aria-hidden="true"><use href="#i-milk"/></svg></span><div><div class="tank-line"><span id="tank-milk">Milk</span><span class="tank-amount">200 / 200 mL</span></div><progress value="200" max="200" aria-labelledby="tank-milk"></progress></div></li><li class="tank coffee" data-tank="coffee"><span class="resource-icon"><svg aria-hidden="true"><use href="#i-coffee"/></svg></span><div><div class="tank-line"><span id="tank-coffee">Coffee beans</span><span class="tank-amount">100 / 100 g</span></div><progress value="100" max="100" aria-labelledby="tank-coffee"></progress></div></li><li class="tank sugar" data-tank="sugar"><span class="resource-icon"><svg aria-hidden="true"><use href="#i-sugar"/></svg></span><div><div class="tank-line"><span id="tank-sugar">Sugar</span><span class="tank-amount">80 / 80 g</span></div><progress value="80" max="80" aria-labelledby="tank-sugar"></progress></div></li>
+        </ul>
+        <details class="rates"><summary>Supply prices &amp; capacity</summary><p>Water 0.01/mL · milk 0.04/mL · beans 0.20/g · sugar free. Morty expands only the tanks that can’t fit a quoted batch.</p></details>
+      </div>
+      <div class="card activity"><div class="card-head"><h3>Lab log</h3><span class="tag">LAST 6 ACTIONS</span></div>
+        <div id="log"><p>No activity yet. Check a batch to get started.</p></div>
+        <details class="reset"><summary>Reset station</summary><form id="reset-form" action="./" method="post" >
+          <input type="hidden" name="action" value="reset"><input type="hidden" name="revision" value="0"><label><input type="checkbox" name="confirm" value="yes" required> Clear the log, tank upgrades and current stock; restore the starting wallet.</label><button type="submit" class="secondary">Confirm reset</button>
+        </form></details>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  <section id="forecast" aria-labelledby="forecast-title">
+  <div class="section-intro"><p class="eyebrow"><span></span> 02 / DEMAND FORECAST</p><h2 id="forecast-title">Plan tomorrow’s supplies</h2><p>Turn predicted cup sales into an ingredient budget. This is advisory and never spends your wallet.</p></div>
+  <div class="card forecast-card">
+    <div class="card-head forecast-head"><h3><span class="forecast-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span> Daily sales forecast</h3><span class="tag">RANDOM FOREST / SYNTHETIC DATA</span></div>
+    <form id="forecast-form" action="./#forecast" method="get" >
+      <div><label for="forecast-day">Forecast date</label><input id="forecast-day" type="date" name="day" min="2026-01-01" max="2027-12-31" required value="2026-12-13"></div>
+      <div><label for="forecast-sugar">Sugar assumption</label><select id="forecast-sugar" name="forecast_sugar"><option value="0" >None</option><option value="1" selected>1 tsp / cup</option><option value="2" >2 tsp / cup</option><option value="3" >3 tsp / cup</option></select></div>
+      <button class="secondary" type="submit">Update forecast <span aria-hidden="true">→</span></button>
+    </form>
+    <div id="forecast-output" role="status" tabindex="-1">
+      
+      <p class="forecast-date">ESTIMATED CUPS FOR 2026-12-13</p>
+      <div class="predictions"><div class="prediction"><span>Espresso</span><strong>39</strong></div><div class="prediction"><span>Latte</span><strong>61</strong></div><div class="prediction"><span>Cappuccino</span><strong>50</strong></div></div>
+      <h4 class="forecast-subtitle">Estimated ingredients for the whole day</h4>
+      <ul class="ingredient-grid">
+        <li><span>Water</span><strong>26650 mL</strong></li><li><span>Milk</span><strong>14150 mL</strong></li><li><span>Coffee beans</span><strong>3366 g</strong></li><li><span>Sugar</span><strong>600 g</strong></li>
+      </ul>
+      <p class="micro">Daily totals are for planning across multiple batches, not a single tank load.</p>
+      
+    </div>
+    <details class="model"><summary>Model &amp; benchmark results</summary>
+      <p>Trained on 365 simulated sales days (2025-01-01 to 2025-12-31). Only the calendar and three daily cup counts were available; weather, holidays, promotions and actual sugar use were not in the files.</p>
+      <p>Chronological holdout: 73 days from 2025-10-20. Mean absolute error (cups/day, lower is better):</p>
+      <ul class="model-scores"><li>Espresso: 7.02 forest / 6.48 weekday baseline</li><li>Latte: 10.86 forest / 11.16 weekday baseline</li><li>Cappuccino: 8.81 forest / 8.98 weekday baseline</li></ul>
+      <p>Forecast window: 2026-01-01 to 2027-12-31. One synthetic year can’t establish reliable seasonality. Sales can understate true demand if stock runs out.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+<footer class="shell footer">
+  <div>
+    <strong>ParaCoffee</strong> <span>/</span> I Built from <a href="https://github.com/Sana-Allah-Kheiri/100-Days-of-code/blob/main/Day15/coffeeMachine.py">My Day 15 of Hundred days of Code in Python</a>.
+  </div>
+  <p>Fan project.
+     CrystalCoin is inspired by 
+     Rick and Morty's 7th Season 2nd Episode</p>
+</footer>
+<script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toUpperCase();
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey) || (event.metaKey && event.altKey);
+
+    if (key === 'F12' || (devToolsShortcut && ['I', 'J', 'C'].includes(key)) ||
+        ((event.ctrlKey || event.metaKey) && key === 'U')) {
+      event.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>

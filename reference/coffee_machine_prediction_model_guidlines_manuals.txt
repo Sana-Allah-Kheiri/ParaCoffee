@@ -1,0 +1,110 @@
+I've generated a **365-day hypothetical coffee shop sales dataset** in both CSV and SQLite formats.
+
+The dataset simulates daily customer demand for three products, with realistic variations based on weekdays, weekends, seasonal trends, and occasional high-demand days.
+
+365 records generated and verified
+
+## **1. Download your datasets**
+
+**CSV dataset**
+
+365 rows · 4 columns · UTF-8
+
+For Pandas, NumPy and Scikit-learn
+
+Download
+
+**SQLite database**
+
+365 rows · Primary key · Indexed date
+
+For SQL queries and database integration
+
+Download
+
+## **2. Dataset structure**
+
+| Column                 | Data type   | Description            |
+| ---------------------- | ----------- | ---------------------- |
+| `date`                 | DATE / TEXT | Primary key            |
+| `espresso_cups_sold`   | INTEGER     | Daily espresso sales   |
+| `cappuccino_cups_sold` | INTEGER     | Daily cappuccino sales |
+| `latte_cups_sold`      | INTEGER     | Daily latte sales      |
+
+Example records:
+
+| Date       | Espresso | Cappuccino | Latte |
+| ---------- | -------- | ---------- | ----- |
+| 2025-01-01 | 50       | 56         | 91    |
+| 2025-01-02 | 35       | 54         | 85    |
+| 2025-01-03 | 51       | 62         | 98    |
+| 2025-01-04 | 41       | 68         | 75    |
+| 2025-01-05 | 36       | 37         | 68    |
+
+## **3. SQLite schema**
+
+The database contains a table called `daily_coffee_sales`.
+
+```
+CREATE TABLE daily_coffee_sales (
+    date TEXT PRIMARY KEY,
+    espresso_cups_sold INTEGER NOT NULL,
+    cappuccino_cups_sold INTEGER NOT NULL,
+    latte_cups_sold INTEGER NOT NULL
+);
+```
+
+Example query:
+
+```
+SELECT
+    date,
+    espresso_cups_sold,
+    cappuccino_cups_sold,
+    latte_cups_sold,
+    espresso_cups_sold
+        + cappuccino_cups_sold
+        + latte_cups_sold AS total_sales
+FROM daily_coffee_sales
+ORDER BY date;
+```
+
+## **4. Important: Preparing for your Machine Learning project**
+
+Your ultimate objective is to predict daily resource requirements while minimizing customer losses caused by stockouts.
+
+I recommend developing this as a **Coffee Shop Demand Forecasting and Inventory Optimization System**.
+
+There are three stages:
+
+1. **Demand forecasting**
+
+   Predict the number of espresso, cappuccino, and latte cups customers will order tomorrow.
+2. **Resource estimation**
+
+   Convert predicted sales into ingredient requirements using recipe specifications.
+   | Ingredient   | Example             |
+   | ------------ | ------------------- |
+   | Coffee beans | 18 g / espresso     |
+   | Milk         | 150 ml / cappuccino |
+   | Milk         | 200 ml / latte      |
+   | Water        | Recipe-dependent    |
+   | Sugar        | Recipe-dependent    |
+3. **Inventory optimization**
+
+   Calculate how much stock to purchase, accounting for safety stock, supplier lead times, expiration dates, and expected customer demand.
+
+**One important ML consideration:** Your current dataset contains sales, not actual customer demand. If the coffee shop runs out of milk or coffee, recorded sales will be lower than true demand. This can introduce bias into your forecasting model.
+
+For a more advanced version, I recommend eventually collecting:
+
+- Actual customer orders, including unfulfilled orders.
+- Daily opening and closing inventory.
+- Ingredient consumption per recipe.
+- Waste and spoilage.
+- Stockout incidents.
+- Weather, holidays, and promotions.
+
+These additional variables will help you optimize inventory rather than simply predict historical sales.
+
+**My recommendation:** Start with a Random Forest Regressor or a time-series forecasting baseline, using chronological train/test splitting rather than random splitting. Then build the resource calculator on top of its predictions.

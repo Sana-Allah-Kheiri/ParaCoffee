@@ -1,0 +1,84 @@
+@layer motion {
+  @keyframes motion-rise-in {
+    from { opacity:0; transform:translateY(14px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes motion-orbit-in {
+    from { opacity:0; transform:translate(-50%,-50%) scale(.88) rotate(-8deg); }
+    to { opacity:1; transform:translate(-50%,-50%) scale(1) rotate(0); }
+  }
+  @keyframes motion-notice-in {
+    from { opacity:0; transform:translateY(5px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  html { scroll-behavior:smooth; }
+  .top-inner,.hero,.section-intro,.order-card,.wallet,.stock-card,.activity,.forecast-card,.footer {
+    animation:motion-rise-in .55s both;
+  }
+  .hero { animation-delay:.04s; }
+  .section-intro { animation-delay:.08s; }
+  .order-card,.wallet { animation-delay:.12s; }
+  .stock-card { animation-delay:.16s; }
+  .activity { animation-delay:.20s; }
+  .forecast-card { animation-delay:.12s; }
+  .footer { animation-delay:.16s; }
+  .orbit { animation:motion-orbit-in .8s both; }
+  .orbit-two { animation-delay:.1s; }
+  .orbit-three { animation-delay:.2s; }
+
+  .top nav a,.brand-mark,.hero-jump,.drink-icon,.resource-icon,.forecast-icon,
+  .stepper button,.primary,.secondary,.prediction,.ingredient-grid li,
+  .tank progress,.card,.wallet-icon,.badge {
+    transition:color .18s ease,background-color .18s ease,border-color .18s ease,
+      box-shadow .22s ease,transform .22s ease,opacity .18s ease;
+  }
+  .top nav a:hover { transform:translateY(-1px); }
+  .brand:hover .brand-mark { transform:rotate(-7deg) scale(1.05); }
+  .hero-jump:hover span { transform:translateY(3px); }
+  .stepper button:active,.primary:active,.secondary:active { transform:scale(.97); }
+  .card:hover { box-shadow:0 12px 30px rgb(34 35 51 / 6%); }
+  .drink-icon:hover,.resource-icon:hover,.forecast-icon:hover { transform:translateY(-2px); }
+  .prediction:hover,.ingredient-grid li:hover { transform:translateY(-2px); border-color:var(--cyan); }
+  .primary:hover,.secondary:hover { box-shadow:0 5px 14px rgb(22 122 56 / 16%); }
+  .tank progress::-webkit-progress-value,.tank progress::-moz-progress-bar { transition:width .45s ease; }
+  .notice:not([hidden]),.quote-box,.events li,.predictions,.ingredient-grid {
+    animation:motion-notice-in .3s ease both;
+  }
+  details > summary { transition:color .18s ease; }
+  details[open] > summary { color:var(--portal-hover); }
+  .htmx-swapping { opacity:0; transform:translateY(5px); transition:opacity .16s ease,transform .16s ease; }
+  .htmx-settling { animation:motion-rise-in .24s ease both; }
+
+  @media (hover:hover) and (pointer:fine) {
+    .card { transition:box-shadow .22s ease,transform .22s ease; }
+    .card:hover { transform:translateY(-2px); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+      scroll-behavior:auto !important;
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+  }
+
+  .top {
+  position:sticky;
+  top:0;
+  z-index:20;
+  transition:transform .24s ease;
+}
+
+.top.is-hidden {
+  transform:translateY(-100%);
+}
+
+.top:focus-within {
+  transform:translateY(0);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .top { transition:none; }
+}
+}

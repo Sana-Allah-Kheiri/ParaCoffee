@@ -1,0 +1,121 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interdimensional coffee machine simulator by Sana-Allah Kheiri senior Django Engineer. Brew a batch, task Morty with restocks, and forecast tomorrow's coffee sales.">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"historyCacheSize":0,"allowEval":false,"allowScriptTags":false}'>
+  <title>ParaCoffee by Sana-Allah Kheiri Django expert and  Big Fan of badass Rick Sanchez</title>
+  <!-- Django template -->
+  <link rel="icon" href="{% if static %}assets/lab/icon.svg{% else %}{% static 'lab/icon.svg' %}?v=2{% endif %}" type="image/svg+xml">
+  <!-- fonts enhancement -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- styles -->
+  <link rel="stylesheet" href="{% if static %}assets/lab/style.css{% else %}{% static 'lab/style.css' %}{% endif %}">
+  <link rel="stylesheet" href="{% if static %}assets/lab/animations.css{% else %}{% static 'lab/animations.css' %}{% endif %}">
+  {% if static %}<script defer src="assets/lab/engine.js"></script>{% else %}<script defer src="{% static 'lab/vendor/htmx.min.js' %}"></script>{% endif %}
+  <script defer src="{% if static %}assets/lab/ui.js{% else %}{% static 'lab/ui.js' %}{% endif %}"></script>
+</head>
+<body data-mode="{% if static %}pages{% else %}django{% endif %}">
+{% if static %}{{ catalog|json_script:'catalog-data' }}{{ forecast.metadata|json_script:'forecast-data' }}{% endif %}
+{% include 'lab/icons.html' %}
+<a class="skip" href="#station">Skip to brew station</a>
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="{{ home_url }}" aria-label="ParaCoffee home">
+    <span class="brand-mark">
+  <img src="{% static 'lab/icon.svg' %}" alt="" width="22" height="22">
+</span>
+    <span>Para<span>Coffee</span></span>
+  </a>
+  <nav id="main-nav" aria-label="Main"><a href="#station">Brew station</a><a href="#forecast">Forecast</a>
+    <a class="top-source" href="https://github.com/Sana-Allah-Kheiri/ParaCoffee" target="_blank" rel="noopener noreferrer">SourceCode</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+    <details class="developer-menu"><summary>Developer</summary>
+      <div class="developer-panel">
+        <a href="https://github.com/Sana-Allah-Kheiri/" target="_blank" rel="noopener noreferrer">About the developer</a>
+        <div class="developer-contact"><strong>Contact developer</strong>
+          <a href="https://t.me/sasanace" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://linkedin.com/sasanace" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span>Discord: <span class="developer-id">1547691333706055860</span></span>
+          <a href="https://youtube.com/@sasanace" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+
+<button
+  class="nav-toggle"
+  id="nav-toggle"
+  type="button"
+  aria-label="Open navigation menu"
+  aria-expanded="false"
+  aria-controls="main-nav"
+>
+  <span aria-hidden="true"></span>
+  <span aria-hidden="true"></span>
+  <span aria-hidden="true"></span>
+</button>
+
+
+   <!-- <span class="top-id"><span></span> LAB SYSTEM ONLINE</span> -->
+    <div class="top-search">
+  <label for="site-search">Search</label>
+  <input
+    id="site-search"
+    type="search"
+    placeholder="Search the lab…"
+    autocomplete="off"
+    aria-label="Search drinks, resources, or forecast"
+    aria-controls="search-results"
+    aria-expanded="false"
+  >
+  <div id="search-results" class="search-results" role="listbox" hidden></div>
+</div>
+
+</div>
+</header>
+
+<main class="shell" id="main">
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-copy"><p class="eyebrow"><span></span> DIMENSION C-137 <b> / </b> LAB 15</p>
+      <h1 id="intro">Interdimensional<br> coffee break<span>.</span></h1>
+      <p>You’re Rick. Pick a batch and get back to the lab. Morty handles the supplies when a tank runs short.</p>
+      <a class="hero-jump" href="#station">Place an order <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+    </div>  
+  </section>
+  <noscript>{% if static %}<p class="notice error">Enable JavaScript to brew, restock and run forecasts in this browser demo.</p>{% endif %}</noscript>
+  <p class="notice error" id="storage-notice" hidden role="status"></p>
+  {% include 'lab/station.html' %}
+  {% include 'lab/forecast.html' %}
+</main>
+<footer class="shell footer">
+  <div>
+    <strong>ParaCoffee</strong> <span>/</span> Logic flow is available at <a href="https://github.com/Sana-Allah-Kheiri/100-Days-of-code/blob/main/Day15/coffeeMachine.py" target="_blank">My Day 15 of Hundred days of Code in Python</a>.
+  </div>
+    <p>© {{ year }} Sana Allah Kheiri senior software engineer, founded <a href = "https://paratopic.com" target="_blank"> paratopic.com </a> . All rights reserved.</p>
+  <p>Sana Allah Kheiri is big fan of Rick and Morty so developed this fan project.
+     CrystalCoin is fictional and inspired by 
+     Rick and Morty's 7th Season 2nd Episode</p>
+</footer>
+<script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toUpperCase();
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey) || (event.metaKey && event.altKey);
+
+    if (key === 'F12' || (devToolsShortcut && ['I', 'J', 'C'].includes(key)) ||
+        ((event.ctrlKey || event.metaKey) && key === 'U')) {
+      event.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>

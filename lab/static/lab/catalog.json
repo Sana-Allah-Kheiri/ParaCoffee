@@ -1,0 +1,17 @@
+{
+  "wallet_cents": 100000,
+  "max_cups_per_drink": 20,
+  "max_sugar_spoons": 3,
+  "grams_per_spoon": 4,
+  "resources": {
+    "water": {"name": "Water", "unit": "mL", "base": 300, "cost": 1, "step_fee": 1200},
+    "milk": {"name": "Milk", "unit": "mL", "base": 200, "cost": 4, "step_fee": 1800},
+    "coffee": {"name": "Coffee beans", "unit": "g", "base": 100, "cost": 20, "step_fee": 1600},
+    "sugar": {"name": "Sugar", "unit": "g", "base": 80, "cost": 0, "step_fee": 800}
+  },
+  "drinks": {
+    "espresso": {"name": "Espresso", "note": "Short, bold, and straight to the point.", "water": 50, "milk": 0, "coffee": 18},
+    "latte": {"name": "Latte", "note": "A mellow shot rounded out with milk.", "water": 200, "milk": 150, "coffee": 24},
+    "cappuccino": {"name": "Cappuccino", "note": "An espresso-and-milk classic.", "water": 250, "milk": 100, "coffee": 24}
+  }
+}
