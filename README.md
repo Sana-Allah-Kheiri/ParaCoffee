@@ -22,7 +22,7 @@ This web app is an interdimensional coffee-machine simulator built with Django, 
 
 
 
-**Live preview:** https://coffee.paratopic.com
+**Live preview:** https://paratopic.pythonanywhere.com/
 
 > Fan project and portfolio demonstration. ParaCoffee is not affiliated with or endorsed by the creators or rights holders of _Rick and Morty_, Udemy, or Angela Yu.
 
